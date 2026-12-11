@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MyEbook: sua biblioteca digital pessoal."><!--Acessibilidade-->
+    <title> MyEbook </title>
+    <link rel="stylesheet" href="style.css">
+    
+
+</head>
+<body>
+    <!-- ACESSIBILIDADE: é um atalho  no topo que leva o usuário p o conteúdo principal-->
+    <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+    <main id="main-content" tabindex="-1">
+        <!-- Tela de  Login -->
+        <section id="login-screen" class="login" aria-labelledby="login-titulo">
+            <form id="login-form" class="login-box" novalidate>
+                <!--desliga os avisos de erro do navegador, porque eu vou criar minhas próprias msg de erro -->
+            
+                <p class="logo"> MyEbook </p>
+                <h1 id="login-titulo"> Entrar </h1>
+                <p class="texto-suave"> Seus livros estão te esperando </p>
+            
+                <label for="email"> E-mail </label>
+                <!---autocomplete é usado para avisar o navegar e os gerenciadores de senha. 
+                            Isso faz com q o dispositivo sugira o email de forma automática (recurso de otimização e acessibilidade) -->
+                <input id="email" type="email" autocomplete="username" aria-describedby="email-error" required>
+                <p class="erro" id="email-error"> </p>
+            
+                <label for="password">Senha</label>
+                <input id="password" type="password" autocomplete="current-password" aria-describedby="password-error" required
+                    minlength="4">
+                <button type="button" class="botao-link" id="password-toggle">Mostrar Senha</button>
+            
+                <p class="erro" id="password-error"></p>
+            
+                <button type="submit" class="botao botao-grande"> Entrar</button>
+            
+                <p class="aviso"> Não tem conta? <a href="#register-screen" id="demo-register"> Criar conta</a> · <a href="#forgot-screen" id="go-forgot">Esqueci minha senha</a></p>
+            
+                <p id="login-status" class="sr-only" role="status" aria-live="polite"></p>
+            
+            </form>          
+        </section>
+
+        <!--Tela de Criar Conta-->
+        <!-- <section id="register-screen" class = "login hidden" aria-labelledby = "register-title">-->
+        <section id="register-screen" class="login hidden" aria-labelledby="register-title">
+            <form id="register-form" class="login-box" novalidate>
+                <p class="logo">MyEbook</p>
+                <h1 id="register-title"> Criar Conta</h1>
+
+                <label for="register-name">Nome</label>
+                <input id = "register-name" type="text" autocomplete="nome" aria-describedby="register-name-error" required>
+                <p class="erro" id="register-name-error"></p>
+
+                <label for="register-email">E-mail</label>
+                <input id="register-email" type="email" autocomplete="email" aria-describedby="register-email-error" required>
+                <p class="erro" id="register-email-error"></p>
+
+                <label for="register-password">Senha (Mínimo 4 caracteres)</label>
+                <input id="register-password" type="password" autocomplete="new-password" aria-describedby="register-password-error" required>
+                <p class="erro" id="register-password-error"></p>
+
+                <label for="register-confirm">Repita a senha</label>
+                <input id="register-confirm" type="password" autocomplete="new-password" aria-describedby="register-confirm-error" required>
+                <p class="erro" id="register-confirm-error"></p>
+
+                <button type="submit" class="botao botao-grande"> Criar Conta</button>
+                <p class="aviso">Já tem conta? <a href="#" class="voltar-login">Entrar</a></p>
+            </form>
+        </section>
+
+         <!--Tela Recuperar Sena-->
+         <!--<section id="forgot-screen" class="login hidden" aria-describedby="forgot-title">-->
+         <section id="forgot-screen" class="login hidden" aria-describedby="forgot-title">
+            <form id="forgot-form" class="login-box" novalidate>
+                <p class="logo"> MyEbook </p>
+                <h1 id="forgot-title"> Recuperar senha</h1>
+                <p class="texto-suave">Digite o seu e-mail para receber o link de troca de senha.</p>
+
+                <label for="forgot-email"> E-mail</label>
+                <input id="forgot-email" type="email" autocomplete="email" aria-describedby="forgot-email-error" required>
+                <p class="erro" id="forgot-email-error"></p>
+
+                <button type="submit" class="botao botao-grande"> Envair link</button>
+                <p id="forgot-message" role="status"></p>
+                <p class="aviso"> <a href="#" class="voltar-login"> Voltar para o Login </a></p>
+            </form>
+         </section>
+         
+
+        <!--Tela Biblioteca-->     
+        <!--hidden atributo booleano nativo usado para dizer ao navegador que o elemento, no momento, deve ficar oculto -->    
+        <!-- <section id="tela-biblioteca" class="hidden" aria-label="Biblioteca digital">-->
+        <section id="tela-biblioteca" class="hidden" aria-label="Biblioteca digital">
+            <header class="cabecalho">
+                <p class="logo"> MyEbook </p>
+                <nav aria-label="navegação principal">
+                    <button type="button" class="aba ativa" data-view="home" aria-current="page">Início</button>
+                    <button type="button" class="aba" data-view="favoritos">Favoritos</button>
+                    <button type="button" class="aba" data-view="recente">Lendo agora</button>
+                </nav>
+                <div class="cabecalho-acoes">
+                    <button type="button" class="botao-link" id="botao-ajuda">Ajuda</button>
+                    <button type="button" class="botao-link" id="botao-tema">Tema Escuro</button>
+                    <!--profile-button botão interativo no cabeçalho ou menu que representa a conta do usuário logado (avatar/perfil)-->
+                    <button type="button" class="botao-link" id="profile-button" aria-expanded="false"
+                        aria-controls="profile-popover">Meu menu</button>
+                </div>
+                <!--<div id="profile-popover" class="menu-perfil hidden">-->
+                <div id="profile-popover" class="menu-perfil hidden"> <!--ativar hidden na classe-->
+        
+                    <p> <strong class="nome-usuario">Tatiane</strong><br><span id="user-email">tatiane@example.com</span></p>
+                    <button type="button" id="profile-details">Meu perfil</button>
+                    <button type="button" id="logout-button">Sair</button>
+                </div>
+            </header>
+        
+            <div class="conteudo">
+                <div class="boas-vindas">
+                    <div>
+                        <p class="texto-suave" id="today"></p>
+                        <h1> Olá, <span class="nome-usuario">Tatiane</span></h1>
+                        <p id="sumario"></p>
+                    </div>
+                    <button type="button" class="botao" id="import-button">Adicionar livro</button>
+                    <input id="file-input" type="file" accept=".pdf, .epub, .txt" multiple hidden>
+                </div>
+        
+        
+        
+                <section id="continue-secao">
+                    <div class="titulo-secao">
+                        <h2>Continue de onde parou</h2>
+                        <button type="button" class="botao-link" id="see-all">Ver todos os livros</button>
+                    </div>
+                    <ul id="continue-grid" class="estante"></ul>
+                </section>
+        
+                <section>
+                    <div class="titulo-secao">
+                        <h2 id="library-heading" tabindex="-1">Todos os livros</h2>
+                        <div class="filtros">
+                            <label for="search-input" class="sr-only">Pesquisar livros</label>
+                            <input id="search-input" type="search" placeholder="Buscar por título ou autor">
+                            <label for="category-filter" class="sr-only">Filtrar por formato</label>
+                            <select id="category-filter">
+                                <option value="all">Todos os formatos</option>
+                                <option value="PDF">PDF</option>
+                                <option value="EPUB">EPUB</option>
+                                <option value="TXT">TXT</option>
+                            </select>
+                        </div>
+                    </div>
+                    <ul id="book-grid" class="estante"></ul>
+                    <!--<div id="empty-state" class="vazio hidden"-->
+                    <div id="empty-state" class="vazio hidden">
+                        <p id="empty-message" role="status"></p>
+                        <button type="button" class="botao botao-claro" id="clear-filters">Limpar busca e filtros</button>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+        <!--Tela de detalhes do Livro-->
+        <!-- <section id="detail-screen" class="hidden" aria-labelledby="detail-title">-->
+        <section id="detail-screen" class="hidden" aria-labelledby="detail-title">
+            <header class="cabecalho">
+                <button type="button" class="botao-link" id="back-to-library">&larr; Voltar</button>
+                <p class="logo"> MyEbook</p>
+                <button type="button" class="botao-link botao-tema">Tema escuro</button>
+            </header>
+
+            <div class="conteudo conteudo-estreito">
+                <div class="detalhe">
+                    <!-- <div id="detail-cover" class="capa capa-grande" aria-hidden="true"></div>-->
+                    <div id="detail-cover" class="capa capa-grande" aria-hidden=""></div>
+                    <div>
+                        <h1 id="detail-title" tabindex="-1"></h1>
+                        <p class="detalhe-autor" id="detail-author"></p>
+                        <p class="texto-suave"> <span id="detail-format"> . </span> <span id="detail-pages"></span></p>
+                        <p id="detail-description"></p>
+                        <p class="texto-suave" id="detail-progress-label"></p>
+                        <!-- <div class="progresso" aria-hidden="true"></div>-->
+                        <div class="progresso" aria-hidden=""> <span id="detail-progress"></span></div>
+                        <div class="detalhe-botoes">
+                            <button type="button" class="botao" id="open-reader">Ler agora</button>
+                            <button type="button" class="botao botao-claro" id="detail-favorite">Favoritar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="ferramentas" aria-labelledby="tools-title">
+                    <h2 id="tools-title">Enquanto você lê</h2>
+                    <button type="button" class="botao botao-claro" id="bookmark-button">Marcar página</button>
+                    <button type="button" class="botao botao-claro" id="note-button">Fazer anotação</button>
+                    <button type="button" class="botao botao-claro" id="reading-settings">Tamanho da letra</button>
+                </section>
+                <!-- <section class="leitor hidden" id="reader-preview" aria-label="Prévia do leitor">-->
+                <section class="leitor hidden" id="reader-preview" aria-label="Prévia do leitor">
+                    <div class="leitor-barra">
+                        <strong>Leitura</strong>
+                        <div>
+                            <button type="button" class="botao botao-claro" id="font-smaller" aria-label="Diminuir tamanho do texto"> A- </button>
+                            <button type="button" class="botao botao-claro" id="font-larger" aria-label="Aumentar tamanho do texto"> A+ </button>
+                            <button type="button" class="botao botao-claro" id="closer-reader"> Fechar </button>
+                        </div>
+                    </div>
+                    <div id="reader-text" class="leitor-texto">
+                        <p>Aqui vai aparecer o texto do livro. A leitura do arquivo PDF e EPUB ainda será feita.</p>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="note-dialog" aria-labelledby="note-title">
+        <form method="dialog" id="note-form">
+            <h2 id="note-title">Nova anotação</h2>
+            <label for="note-text">Sua anotação</label>
+            <textarea id="note-text" rows="5" required></textarea>
+            <div class="dialog-botoes">
+                <button class="botao botao-claro" value="cancel" formnovalidate> Cancelar</button>
+
+                <!-- Acessibilidade/uso do teclado: Botão salvar vem depois, então o Enter não cancela por engano -->
+                 <button class="botao" id="save-note" value="save"> Salvar </button>
+            </div>
+        </form>
+    </dialog>
+    
+<script type="module" src="js/app.js"></script>
+<!--https://vlibras.gov.br/doc/widget/installation/webpageintegration.html-->
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+</body> 
+</html>

@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap');
+
+/* cores */
+/* :root é uma pseudoe e .dark que é uma classe que são usadas para definir cores padrão para o site inteiro */
+:root{
+    --fundo: #f6f1e7;
+    --papel: #fffdf8;
+    --texto:#2e2a24;
+    --texto-suave: #6b6357;
+    --linha: #d9cfbd;
+    --destaque: #461070;
+    --texto-botao: #ffffff;
+    --erro: #a3221b;
+}
+
+body.dark{
+    --fundo: #1f1c18;
+    --papel: #2a2621;
+    --texto: #eee7da;
+    --texto-suave: #b8ae9e;
+    --linha: #4a4339;
+    --destaque:#e0937c;
+    --texto-botao: #1f1c18;
+    --erro: #ff8a80;
+}
+
+/* Geral - limpar o navegador*/
+*{
+    box-sizing: border-box;
+}
+
+
+body{
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Source Sans 3', Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+
+}
+
+h1, h2, .logo{
+    font-family: 'Lora', Georgia, serif;
+    line-height: 1.2;
+}
+
+h1{ font-size:32px; margin: 4px 0 8px;}
+
+h2{ font-size: 22px; margin: 0;}
+
+input, select, textarea, button{
+    font: inherit;
+    color: inherit;
+}
+
+input, select, textarea{
+    background: var(--papel);
+    border: 1px solid var(--texto-suave);
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+
+button{ cursor: pointer; }
+a{ color: var(--destaque); }
+
+/* Acessibilidade: garante que quem useo o teclado saiba qual botão link ou campo está selecionado*/
+:focus-visible{
+    outline: 3px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+/* Esconde de todo mundo um elemento da página*/ 
+.hidden{ display: none !important; }
+
+/* ACESSIBILIDADE: Some da tela mas o leitor da tela continua lendo */
+.sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Acess.: Estiliza o botão-link para navegação do skip-link p q ele fique escondido no topo da tela, 
+mas ele desce e fica visível qnd aperta tecla tab*/
+.skip-link{
+    position: absolute;
+    top: -60px;
+    left: 10px;
+    background: var(--papel);
+    padding: 10px;
+    z-index: 10;
+}
+
+.skip-link:focus{ top: 10px;}
+
+.logo{
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--destaque);
+    margin: 0;
+}
+
+.texto-suave{ color: var(--texto-suave);  margin: 4px  0;}   
+
+
+
+/* Botão*/
+
+
+/* classe base ex: .botao*/
+.botao { 
+    background: var(--destaque);
+    color: var(--texto-botao);
+    border: 1px solid var(--destaque);
+    border-radius: 4px;
+    padding: 8px 18px;
+    font-weight: 600;
+}
+
+.botao:hover{ filter: brightness(1.1); }
+
+
+/* classe secundária ex: .botao batao-claro*/
+.botao-claro{ background: transparent; color: var(--destaque);}
+    
+/*Botão grande é a classe modificadora, usada junto com a classe base. Ex: class="botao botao-grande" */
+.botao-grande{ width: 100%; margin-top: 8px;}
+
+.botao-link{
+    background: none;
+    border: 0;
+    padding: 4px;
+    color: var(--destaque);
+    text-decoration: underline;
+}
+
+/* Login */
+.login{
+    min-height: 100vh;/* altura da área visível da tela */
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box{
+    width: 100%;
+    max-width: 380px;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-top: 6px solid var(--destaque);
+    padding: 32px;
+}
+
+ .login-box h1{ margin-top: 24px;}
+ .login-box label{ display: block; font-weight: 600; margin-top: 16px;}
+ .login-box input{ width: 100%;}
+ .erro{color: var(--erro); font-size: 15px; margin: 4px 0;}
+ .aviso{color: var(--texto-suave); font-size: 15px;}
+
+
+/* Cabeçalho */
+
+.cabecalho{
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center; 
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 5%;
+    background: var(--papel);
+    border-bottom: 1px solid var(--linha);
+    position: relative;
+    
+}
+
+.aba {
+    background:none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    padding: 6px 12px;
+}
+
+.aba.ativa{ border-bottom-color: var(--destaque); font-weight: 600;}
+
+.cabecalho-acoes{ display: flex; gap: 12px;}
+
+.menu-perfil{
+    position: absolute;
+    right: 5%;
+    top: 100%;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    padding: 0 16px 12px;
+    z-index: 5;
+}
+
+.menu-perfil button { 
+    display: block;
+    width: 100%; 
+    text-align:left;
+    background: none;
+    border: 0;
+    padding: 6px 0;
+}
+
+/* Biblioteca*/
+
+.conteudo {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3px 20px 60px;
+}
+
+.conteudo-estreito{max-width: 820px;} /* Acessibilidade, combinado margin 0 auto ou margin-inline: auto*/
+
+.boas-vindas, 
+.titulo-secao{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content:space-between;
+    gap: 12px;
+}
+
+.titulo-secao{
+   margin: 36px 0 18px;
+   padding-bottom: 8px;
+   border-bottom: 1px solid var(--linha);
+}
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.estante {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 28px 22px;
+}
+
+.livro { max-width: 200px; }
+
+.capa {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 16px 12px 12px 18px;
+  border: 0;
+  border-left: 7px solid rgba(0, 0, 0, 0.25); /* lombada do livro */
+  border-radius: 2px 5px 5px 2px;
+  color: #fff;
+  text-align: left;
+  font-family: 'Lora', Georgia, serif;
+}
+.capa-titulo {font-size: 19px; line-height: 1.25; }
+.capa small {font-family: 'Source Sans 3', Arial, sans-serif;}
+
+.cover-violet {background: #4f4473;}
+.cover-sand {background: #8a6233;}
+.cover-blue {background: #2f5d72;}
+.cover-rose{background: #8e4552;}
+.cover-green{background: #46684f;}
+
+.livro-titulo {font-weight: 600; margin: 10px 0 0 ;}
+.livro-autor {color: var(--texto-suave); margin: 0; font-size: 15px;}
+
+.progresso {
+    height: 6px;
+    background: var(--linha);
+    margin: 6px 0;
+}
+
+.progresso span {
+    display: block;
+    height: 100%;
+    background: var(--destaque);
+}
+
+.livro-rodape{ font-size: 13px; color: var(--texto-suave); margin-top: 8px; }
+
+/* Estado vazio (sem resultados na busca/filtro) */
+.vazio{
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--texto-suave);
+}
+
+.vazio .botao{ margin-top: 12px; }
+
+.nome-usuario{ color: var(--destaque); }
+
+/* Tela de detalhes do livro */
+.detalhe{
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.capa-grande{ justify-content: center; font-size: 26px; }
+.detalhe-autor{ font-size: 20px; margin: 0; }
+.detalhe-botoes{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+
+.ferramentas{
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--linha);
+}
+
+.ferramentas h2{margin-bottom: 14px;}
+
+.ferramentas button {margin: 0 8px 8px 0;}
+
+.leitor {
+    margin-top: 24px;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+}
+
+.leitor-barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-bottom:  1px solid var(--linha);
+}
+
+.leitor-texto{
+    padding: 24px 32px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/*Anotaçoes de Aviso / caixa principal do Modal/ html nativo <dialog>*/
+
+dialog {
+    width: min(92vw, 440px);
+    background: var(--papel);
+    color: var(--texto);
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    padding: 24px;
+}
+
+dialog::backdrop {background: rgb(0, 0, 0, 0.5);}
+dialog textarea {display: block; width: 100%; margin-top: 4px;}
+.dialog-botoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--texto);
+    color: var(--fundo);
+    padding: 10px 18px;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.toast.show {opacity: 1; }
+
+/*Usabilidade*/
+/*Area de toque Maior*/
+.botao, .aba, input, select {min-height: 44px;}
+.botao-link, .menu-perfil button {min-height: 32px;}
+
+/*Resposta ao passar mouse*/
+
+.aba:hover, .menu-perfil button:hover {color: var(--destaque);}
+.botao-claro:hover {background: var(--papel);}
+
+
+/*o foco o titulo ao trocar de tela, sem precisar de contorno*/
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus {outline: none;}
+
+
+/*Continue de onde*/
+
+#continue-grid {grid-template-columns: repeat(auto-fill), minmax(280px, 1fr);}
+#continue-grid .livro {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 14px;
+    max-width: none;
+}
+
+#continue-grid .capa {grid-row: 1/5; padding: 8px;}
+#continue-grid .capa-titulo {display: none;}
+#continue-grid .livro-titulo {margin: 0;}
+
+.vazio {padding: 30px 0;}
+dialog label {display: block; margin-top: 16px; font-weight: 600;}
+
+/*Celular Responsividade*/
+@media (max-width: 650px) {
+    .detalhe {grid-template-columns: 1fr;}
+    .capa-grande { max-width: 180px;}
+    /*seleciona o elemento HTML especifico que tem o atributo id="continue-grid" #  hashtag é o seletor de ID*/
+    #continue-grid {grid-template-columns: 1fr ;}
+    .cabecalho nav {order: 3; width: 100%; display: flex; justify-content: space-between;}
+    .estante {grid-template-columns: repeat( 2, 1fr); gap: 20px 14px}
+    .filtros, .filtros input, .filtros select {width: 100%;}
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {transition: none !important; scroll-behavior: auto !important;}
+}
+
